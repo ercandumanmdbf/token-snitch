@@ -27,7 +27,7 @@ node plugins/token-calculator/live.mjs
 
 ```sh
 codex plugin marketplace add .
-codex plugin add token-calculator@token-calculator-local
+codex plugin add token-snitch@token-snitch-local
 codex
 ```
 
@@ -45,10 +45,10 @@ claude --plugin-dir ./plugins/token-calculator
 
 ```text
 /plugin marketplace add ./.claude-plugin/marketplace.json
-/plugin install token-calculator@token-calculator-local
+/plugin install token-snitch@token-snitch-local
 ```
 
-После обновления исходного репозитория повторно выполните команду установки в Codex. В Claude Code обновите плагин на вкладке **Installed** меню `/plugin`.
+Если `token-calculator@token-calculator-local` уже установлен, установите TokenSnitch по инструкции выше, а затем удалите старый плагин, чтобы не запускались оба хука. Для дальнейших обновлений повторите команду установки в Codex или откройте вкладку **Installed** меню `/plugin` в Claude Code.
 
 ### Проверка установки
 

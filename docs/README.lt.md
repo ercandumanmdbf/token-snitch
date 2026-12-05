@@ -27,7 +27,7 @@ Vykdykite šias komandas šakniniame saugyklos kataloge. „Windows“ sistemoje
 
 ```sh
 codex plugin marketplace add .
-codex plugin add token-calculator@token-calculator-local
+codex plugin add token-snitch@token-snitch-local
 codex
 ```
 
@@ -45,10 +45,10 @@ Norėdami įdiegti papildinį visam laikui, paleiskite „Claude Code“ iš ša
 
 ```text
 /plugin marketplace add ./.claude-plugin/marketplace.json
-/plugin install token-calculator@token-calculator-local
+/plugin install token-snitch@token-snitch-local
 ```
 
-Atnaujinę pirminę saugyklą, pakartokite diegimo komandą „Codex“. „Claude Code“ papildinį atnaujinkite `/plugin` meniu skirtuke **Installed**.
+Jei jau įdiegtas `token-calculator@token-calculator-local`, įdiekite „TokenSnitch“ pagal ankstesnes instrukcijas, tada pašalinkite seną papildinį, kad nebūtų paleidžiamos abi vykdyklės. Vėliau atnaujinkite pakartodami diegimo komandą „Codex“ arba „Claude Code“ meniu `/plugin` skirtuke **Installed**.
 
 ### Diegimo patikra
 

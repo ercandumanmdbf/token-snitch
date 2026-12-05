@@ -80,7 +80,7 @@ export async function codexState(cwd) {
       if (received.size === 2) finish();
     });
     send('initialize', 0, {
-      clientInfo: { name: 'token-calculator', title: 'TokenSnitch', version: '0.2.0' },
+      clientInfo: { name: 'token-snitch', title: 'TokenSnitch', version: '0.2.0' },
     });
   });
 }

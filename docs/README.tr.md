@@ -27,7 +27,7 @@ Depo kökünde şu komutları çalıştırın. Windows’ta npm kurulumu için `
 
 ```sh
 codex plugin marketplace add .
-codex plugin add token-calculator@token-calculator-local
+codex plugin add token-snitch@token-snitch-local
 codex
 ```
 
@@ -45,10 +45,10 @@ Kalıcı kurulum için Claude Code içinde, depo kökünden çalışırken şu k
 
 ```text
 /plugin marketplace add ./.claude-plugin/marketplace.json
-/plugin install token-calculator@token-calculator-local
+/plugin install token-snitch@token-snitch-local
 ```
 
-Kurulu bir kopyayı güncelliyorsanız kaynak depoyu güncelledikten sonra Codex’te kurulum komutunu tekrar çalıştırın. Claude Code’da `/plugin` menüsünün **Installed** sekmesinden güncelleyin.
+`token-calculator@token-calculator-local` kuruluysa yukarıdaki adımları izleyerek TokenSnitch’i kurun, ardından iki hook’un birden çalışmaması için eski eklentiyi kaldırın. Sonraki güncellemelerde Codex’te kurulum komutunu tekrar çalıştırın veya Claude Code’da `/plugin` menüsünün **Installed** sekmesini kullanın.
 
 ### Kurulumu doğrulama
 

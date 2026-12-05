@@ -27,7 +27,7 @@ Bu əmrləri repozitoriyanın kök qovluğunda icra edin. Windows-da npm ilə qu
 
 ```sh
 codex plugin marketplace add .
-codex plugin add token-calculator@token-calculator-local
+codex plugin add token-snitch@token-snitch-local
 codex
 ```
 
@@ -45,10 +45,10 @@ Daimi quraşdırma üçün Claude Code-u repozitoriyanın kök qovluğundan baş
 
 ```text
 /plugin marketplace add ./.claude-plugin/marketplace.json
-/plugin install token-calculator@token-calculator-local
+/plugin install token-snitch@token-snitch-local
 ```
 
-Mənbə repozitoriyanı yenilədikdən sonra Codex-də quraşdırma əmrini təkrar icra edin. Claude Code-da plagini `/plugin` menyusunun **Installed** bölməsindən yeniləyin.
+`token-calculator@token-calculator-local` artıq quraşdırılıbsa, yuxarıdakı addımlarla TokenSnitch-i quraşdırın, sonra hər iki hook-un işləməməsi üçün köhnə plagini silin. Sonrakı yeniləmələr üçün Codex-də quraşdırma əmrini təkrar icra edin və ya Claude Code-da `/plugin` menyusunun **Installed** bölməsindən istifadə edin.
 
 ### Quraşdırmanı yoxlamaq
 

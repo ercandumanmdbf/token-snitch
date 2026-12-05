@@ -1,9 +1,9 @@
 {
-  "name": "token-calculator-local",
+  "name": "token-snitch-local",
   "owner": { "name": "TokenSnitch" },
   "plugins": [
     {
-      "name": "token-calculator",
+      "name": "token-snitch",
       "displayName": "TokenSnitch",
       "source": "./plugins/token-calculator",
       "description": "Gönderim öncesi token ve API maliyeti tahmini."

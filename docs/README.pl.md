@@ -27,7 +27,7 @@ Uruchom poniższe polecenia z katalogu głównego repozytorium. W systemie Windo
 
 ```sh
 codex plugin marketplace add .
-codex plugin add token-calculator@token-calculator-local
+codex plugin add token-snitch@token-snitch-local
 codex
 ```
 
@@ -45,10 +45,10 @@ Aby zainstalować wtyczkę na stałe, otwórz Claude Code z katalogu głównego 
 
 ```text
 /plugin marketplace add ./.claude-plugin/marketplace.json
-/plugin install token-calculator@token-calculator-local
+/plugin install token-snitch@token-snitch-local
 ```
 
-Po zaktualizowaniu repozytorium źródłowego ponownie uruchom polecenie instalacji w Codex. W Claude Code zaktualizuj wtyczkę na karcie **Installed** w menu `/plugin`.
+Jeśli masz już zainstalowaną wtyczkę `token-calculator@token-calculator-local`, zainstaluj TokenSnitch zgodnie z powyższą instrukcją, a potem odinstaluj starą wtyczkę, aby oba hooki nie działały jednocześnie. Przy kolejnych aktualizacjach ponów polecenie instalacji w Codex lub skorzystaj z karty **Installed** w menu `/plugin` w Claude Code.
 
 ### Sprawdzanie instalacji
 

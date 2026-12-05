@@ -1,5 +1,5 @@
 {
-  "name": "token-calculator",
+  "name": "token-snitch",
   "displayName": "TokenSnitch",
   "version": "0.2.0",
   "description": "Gönderim öncesi token, API maliyeti ve abonelik kullanımı."

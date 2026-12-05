@@ -27,7 +27,7 @@ Führen Sie diese Befehle im Stammverzeichnis des Repositorys aus. Unter Windows
 
 ```sh
 codex plugin marketplace add .
-codex plugin add token-calculator@token-calculator-local
+codex plugin add token-snitch@token-snitch-local
 codex
 ```
 
@@ -45,10 +45,10 @@ Für eine dauerhafte Installation starten Sie Claude Code im Stammverzeichnis de
 
 ```text
 /plugin marketplace add ./.claude-plugin/marketplace.json
-/plugin install token-calculator@token-calculator-local
+/plugin install token-snitch@token-snitch-local
 ```
 
-Führen Sie nach einer Aktualisierung des Quell-Repositorys den Installationsbefehl in Codex erneut aus. Aktualisieren Sie das Plugin in Claude Code über den Tab **Installed** im Menü `/plugin`.
+Falls `token-calculator@token-calculator-local` bereits installiert ist, installieren Sie TokenSnitch wie oben beschrieben und deinstallieren Sie anschließend das alte Plugin, damit der Hook nur einmal ausgeführt wird. Führen Sie für spätere Updates in Codex den Installationsbefehl erneut aus oder nutzen Sie in Claude Code den Tab **Installed** im Menü `/plugin`.
 
 ### Installation prüfen
 

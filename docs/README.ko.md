@@ -27,7 +27,7 @@ node plugins/token-calculator/live.mjs
 
 ```sh
 codex plugin marketplace add .
-codex plugin add token-calculator@token-calculator-local
+codex plugin add token-snitch@token-snitch-local
 codex
 ```
 
@@ -45,10 +45,10 @@ claude --plugin-dir ./plugins/token-calculator
 
 ```text
 /plugin marketplace add ./.claude-plugin/marketplace.json
-/plugin install token-calculator@token-calculator-local
+/plugin install token-snitch@token-snitch-local
 ```
 
-원본 저장소를 업데이트한 뒤 Codex에서 설치 명령을 다시 실행합니다. Claude Code에서는 `/plugin` 메뉴의 **Installed** 탭에서 플러그인을 업데이트합니다.
+`token-calculator@token-calculator-local`이 이미 설치되어 있다면 위의 단계에 따라 TokenSnitch를 설치한 뒤 이전 플러그인을 제거해 두 훅이 함께 실행되는 것을 방지합니다. 이후 업데이트는 Codex에서 설치 명령을 다시 실행하거나 Claude Code의 `/plugin` 메뉴에서 **Installed** 탭을 사용합니다.
 
 ### 설치 확인
 
