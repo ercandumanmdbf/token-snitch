@@ -1,0 +1,7 @@
+{
+  "name": "token-calculator",
+  "version": "0.2.0",
+  "description": "Gönderim öncesi token, API maliyeti ve abonelik kullanımı.",
+  "hooks": "./hooks/codex.json",
+  "interface": { "displayName": "TokenSnitch" }
+}

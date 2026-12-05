@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${PLUGIN_ROOT}/preflight.mjs\" codex",
+            "commandWindows": "node.exe -e \"import(require('node:url').pathToFileURL(require('node:path').join(process.env.PLUGIN_ROOT, 'preflight.mjs'))).then(hook => hook.run('codex'))\"",
+            "timeout": 8,
+            "statusMessage": "Token ve maliyet hesaplanıyor"
+          }
+        ]
+      }
+    ]
+  }
+}

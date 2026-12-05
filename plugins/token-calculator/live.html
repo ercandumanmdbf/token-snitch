@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canlı taslak · TokenSnitch</title>
+  <script type="module" src="./draft.mjs"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 16px/1.5 system-ui, sans-serif;
+      color: #192b23;
+      background: #eef3ef;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: clamp(1rem, 5vw, 4rem) 1rem; }
+    main { max-width: 56rem; margin: auto; }
+    h1, h2, p { margin: 0; }
+    h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.1; letter-spacing: -.04em; }
+    header p { margin-top: .75rem; color: #43574c; }
+    .panel { margin-top: 1.5rem; background: white; border: 1px solid #c8d6cc; border-radius: 1rem; overflow: clip; }
+    .settings, .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .editor, .metrics, .advice { padding: clamp(1rem, 3vw, 1.5rem); }
+    label { font-weight: 650; display: block; }
+    input, select, textarea, button { font: inherit; }
+    input, select, textarea {
+      width: 100%; padding: .6rem .75rem; margin: .35rem 0 0; color: inherit;
+      background: #fff; border: 1px solid #8fa598; border-radius: .45rem;
+    }
+    textarea { min-height: 14rem; resize: vertical; }
+    .prompt { margin-top: 1.25rem; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: .75rem; }
+    button { border: 0; border-radius: .45rem; background: #14553c; color: #fff; padding: .55rem 1rem; cursor: pointer; }
+    button:disabled { background: #e5ebe7; color: #43574c; cursor: default; }
+    :focus-visible { outline: 3px solid #1a7652; outline-offset: 3px; }
+    .metrics { margin: 0; background: #f1f8f3; border-block-start: 1px solid #c8d6cc; }
+    dt { color: #43574c; font-size: .9rem; }
+    dd { margin: 0; font-size: clamp(1.1rem, 3vw, 1.65rem); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .advice { border-block-start: 1px solid #c8d6cc; }
+    .advice h2 { font-size: 1rem; }
+    .advice ul { margin: .45rem 0 0; padding-inline-start: 1.25rem; }
+    footer { color: #43574c; margin-top: 1rem; font-size: .9rem; }
+    @media (max-width: 36rem) {
+      .settings { grid-template-columns: 1fr 1fr; }
+      .settings div:first-child { grid-column: 1 / -1; }
+      .metrics { grid-template-columns: 1fr; gap: .75rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>TokenSnitch · Canlı taslak</h1>
+      <p>Codex veya Claude Code için yazarken token ve API maliyetini tahmin edin.</p>
+    </header>
+    <div class="panel">
+      <section class="editor" aria-label="Taslak düzenleyici">
+        <div class="settings">
+          <div>
+            <label for="model">Model</label>
+            <select id="model">
+              <optgroup label="Codex" id="codex"></optgroup>
+              <optgroup label="Claude Code" id="claude"></optgroup>
+            </select>
+          </div>
+          <div>
+            <label for="output">Çıkış tokenı</label>
+            <input id="output" type="number" min="0" max="9007199254740991" step="1" required>
+          </div>
+          <div>
+            <label for="history">Mevcut bağlam</label>
+            <input id="history" type="number" min="0" max="9007199254740991" step="1" placeholder="0 token" aria-describedby="scope">
+          </div>
+        </div>
+        <div class="prompt">
+          <label for="prompt">İstem taslağı</label>
+          <textarea id="prompt" rows="8" autocomplete="off" placeholder="Örneğin, test hatasını düzelt ve hangi testi çalıştırdığını yaz."></textarea>
+        </div>
+        <div class="actions">
+          <button id="copy" type="button" disabled>Taslağı kopyala</button>
+          <span id="status" role="status"></span>
+        </div>
+      </section>
+      <dl class="metrics" aria-label="Canlı tahmin">
+        <div><dt>Giriş tokenı</dt><dd id="input-total">—</dd></div>
+        <div><dt>API maliyeti · USD</dt><dd id="cost">—</dd></div>
+        <div><dt>Bağlam kullanımı</dt><dd id="context">—</dd></div>
+      </dl>
+      <section class="advice" aria-labelledby="advice-title" hidden>
+        <h2 id="advice-title">Öneriler</h2>
+        <ul id="advice"></ul>
+      </section>
+    </div>
+    <footer id="scope">Hesap, taslağı ve girdiğiniz bağlamı kullanır. Tahmin ilk çağrının önbelleksiz API karşılığını gösterir. Taslak tarayıcınızda kalır.</footer>
+  </main>
+</body>
+</html>
